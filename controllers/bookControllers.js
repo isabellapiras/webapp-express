@@ -1,28 +1,33 @@
 import prisma from "../lib/prisma.js";
 import createSlug from "../lib/createSlug.js";
+import sendError from "../lib/sendError.js";
 
 //CRUD
-
-// INDEX
 export async function index(req, res) {
   const books = await prisma.book.findMany();
   res.json(books);
 }
 
-//SHOW
 export async function show(req, res) {
   const id = Number(req.params.id);
+
+  // validazione --> id è nr intero
+  if (!Number.isInteger(id)) {
+    return sendError(res, 400, "Invalid id");
+  }
+
+  // validazione --> deve esistere il libro
+  if (!book) {
+    return sendError(res, 404, "Book not found");
+  }
 
   const book = await prisma.book.findUnique({
     where: { id },
   });
-  if (!book) {
-    return res.status(404).json({ error: "Book not found!" });
-  }
+
   res.json(book);
 }
 
-//STORE
 export async function store(req, res) {
   const {
     title,
@@ -57,16 +62,20 @@ export async function store(req, res) {
   res.status(201).json(newBook);
 }
 
-// UPDATE (PUT)
 export async function update(req, res) {
   const id = Number(req.params.id);
+
+  if (!Number.isInteger(id)) {
+    return sendError(res, 400, "Invalid id");
+  }
+
+  if (!book) {
+    return res.status(404).json({ error: "Book not found!" });
+  }
 
   const book = await prisma.book.findUnique({
     where: { id },
   });
-  if (!book) {
-    return res.status(404).json({ error: "Book not found!" });
-  }
 
   const {
     title,
@@ -102,17 +111,21 @@ export async function update(req, res) {
   res.json(updatedBook);
 }
 
-// MODIFY (PATCH)
 export async function modify(req, res) {
   const id = Number(req.params.id);
+
+  if (!Number.isInteger(id)) {
+    return sendError(res, 400, "Invalid id");
+  }
+
+  if (!book) {
+    return res.status(404).json({ error: "Book not found!" });
+  }
 
   const book = await prisma.book.findUnique({
     where: { id },
   });
 
-  if (!book) {
-    return res.status(404).json({ error: "Book not found!" });
-  }
   const title = req.body.title ?? book.title;
   const isbn = req.body.isbn ?? book.isbn;
   const slug = createSlug(title, isbn);
@@ -124,16 +137,20 @@ export async function modify(req, res) {
   res.json(modifiedBook);
 }
 
-// DESTROY
 export async function destroy(req, res) {
   const id = Number(req.params.id);
+
+  if (!Number.isInteger(id)) {
+    return sendError(res, 400, "Invalid id");
+  }
+
+  if (!book) {
+    return res.status(404).json({ error: "Book not found!" });
+  }
 
   const book = await prisma.book.findUnique({
     where: { id },
   });
-  if (!book) {
-    return res.status(404).json({ error: "Book not found!" });
-  }
 
   await prisma.book.delete({
     where: { id },
