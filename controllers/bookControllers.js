@@ -17,14 +17,15 @@ export async function show(req, res) {
     return sendError(res, 400, "Invalid id");
   }
 
+  const book = await prisma.book.findUnique({
+    where: { id },
+    include: { category: true },
+  });
+
   // validazione --> deve esistere il libro
   if (!book) {
     return sendError(res, 404, "Book not found");
   }
-
-  const book = await prisma.book.findUnique({
-    where: { id },
-  });
 
   res.json(book);
 }

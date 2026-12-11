@@ -2,10 +2,13 @@ import express, { json } from "express";
 import router from "./routers/books.js";
 import errorsHandler from "./middlewares/errorsHandler.js";
 import notFound from "./middlewares/notFound.js";
+import categoriesRouter from "./routers/categories.js";
+import cors from "cors";
 
 const app = express();
 const port = 3000;
 
+app.use(cors({ origin: "http://localhost:5173" }));
 app.use(express.json());
 
 app.get("/", (req, res) => {
@@ -13,6 +16,7 @@ app.get("/", (req, res) => {
 });
 
 app.use("/books", router);
+app.use("/categories", categoriesRouter);
 
 app.use(notFound);
 app.use(errorsHandler);
