@@ -1,6 +1,7 @@
 import prisma from "../lib/prisma.js";
 import createSlug from "../lib/createSlug.js";
 import sendError from "../lib/sendError.js";
+import isStringValid from "../lib/isStringValid.js";
 
 //CRUD
 export async function index(req, res) {
@@ -42,6 +43,28 @@ export async function store(req, res) {
     isbn,
   } = req.body;
 
+  // validazione --> testo è stringa non vuoto
+  if (
+    !isStringValid(title) ||
+    !isStringValid(author) ||
+    !isStringValid(publisher) ||
+    !isStringValid(isbn)
+  ) {
+    return sendError(
+      res,
+      400,
+      "Title, author, publisher and isbn are required",
+    );
+  }
+
+  // Validazione --> deve esistere la categoria
+  const category = await prisma.category.findUnique({
+    where: { id: categoryId },
+  });
+  if (!category) {
+    return sendError(res, 400, "Invalid category id");
+  }
+
   const slug = createSlug(title, isbn);
 
   const newBook = await prisma.book.create({
@@ -69,13 +92,13 @@ export async function update(req, res) {
     return sendError(res, 400, "Invalid id");
   }
 
-  if (!book) {
-    return res.status(404).json({ error: "Book not found!" });
-  }
-
   const book = await prisma.book.findUnique({
     where: { id },
   });
+
+  if (!book) {
+    return sendError(res, 404, "Book not found");
+  }
 
   const {
     title,
@@ -118,13 +141,13 @@ export async function modify(req, res) {
     return sendError(res, 400, "Invalid id");
   }
 
-  if (!book) {
-    return res.status(404).json({ error: "Book not found!" });
-  }
-
   const book = await prisma.book.findUnique({
     where: { id },
   });
+
+  if (!book) {
+    return sendError(res, 404, "Book not found");
+  }
 
   const title = req.body.title ?? book.title;
   const isbn = req.body.isbn ?? book.isbn;
@@ -144,13 +167,13 @@ export async function destroy(req, res) {
     return sendError(res, 400, "Invalid id");
   }
 
-  if (!book) {
-    return res.status(404).json({ error: "Book not found!" });
-  }
-
   const book = await prisma.book.findUnique({
     where: { id },
   });
+
+  if (!book) {
+    return sendError(res, 404, "Book not found");
+  }
 
   await prisma.book.delete({
     where: { id },
