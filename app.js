@@ -1,5 +1,5 @@
-import express, { json } from "express";
-import router from "./routers/books.js";
+import express from "express";
+import booksRouter from "./routers/booksRouter.js";
 import errorsHandler from "./middlewares/errorsHandler.js";
 import notFound from "./middlewares/notFound.js";
 import categoriesRouter from "./routers/categories.js";
@@ -15,7 +15,7 @@ app.get("/", (req, res) => {
   res.send("Hello World");
 });
 
-app.use("/books", router);
+app.use("/books", booksRouter);
 app.use("/categories", categoriesRouter);
 
 app.use(notFound);
