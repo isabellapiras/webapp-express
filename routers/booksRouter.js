@@ -3,7 +3,6 @@ import {
   index,
   show,
   store,
-  update,
   destroy,
   modify,
 } from "../controllers/bookControllers.js";
@@ -14,7 +13,6 @@ const router = express.Router();
 router.get("/", index);
 router.get("/:id", show);
 router.post("/", store);
-router.put("/:id", update);
 router.patch("/:id", modify);
 router.delete("/:id", destroy);
 

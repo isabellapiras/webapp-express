@@ -86,55 +86,6 @@ export async function store(req, res) {
   res.status(201).json(newBook);
 }
 
-export async function update(req, res) {
-  const id = Number(req.params.id);
-
-  if (!Number.isInteger(id)) {
-    return sendError(res, 400, "Invalid id");
-  }
-
-  const book = await prisma.book.findUnique({
-    where: { id },
-  });
-
-  if (!book) {
-    return sendError(res, 404, "Book not found");
-  }
-
-  const {
-    title,
-    author,
-    publisher,
-    publicationYear,
-    pageNumber,
-    price,
-    description,
-    cover,
-    categoryId,
-    isbn,
-  } = req.body;
-
-  const slug = createSlug(title, isbn);
-
-  const updatedBook = await prisma.book.update({
-    where: { id },
-    data: {
-      title,
-      author,
-      publisher,
-      publicationYear,
-      pageNumber,
-      price,
-      description,
-      cover,
-      categoryId,
-      slug,
-      isbn,
-    },
-  });
-  res.json(updatedBook);
-}
-
 export async function modify(req, res) {
   const id = Number(req.params.id);
 
