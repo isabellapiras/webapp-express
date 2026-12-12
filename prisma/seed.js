@@ -52,7 +52,6 @@ async function main() {
       publicationYear: 2025,
       pageNumber: 312,
       price: 17.0,
-      isbn: "9788804668237",
       category: "fantasy",
       description:
         "Charlie Gordon ha trentadue anni, lavora in una panetteria e desidera più di ogni cosa diventare intelligente. Quando gli propongono un esperimento scientifico già provato su un topo di nome Algernon, accetta senza esitare. Un romanzo raccontato attraverso i diari del protagonista, che fa riflettere su cosa significhi davvero essere umani.",
