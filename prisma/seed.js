@@ -12,11 +12,11 @@ async function main() {
 
   // Creazione categorie
   const categoryNames = [
-    "Fiction",
+    "Narrativa",
     "Thriller",
     "Fantasy",
-    "Travel",
-    "Philosophy",
+    "Viaggi",
+    "Filosofia",
     "Comics",
   ];
 
@@ -38,7 +38,7 @@ async function main() {
       author: "Paolo Nori",
       publisher: "Mondadori",
       publicationYear: 2026,
-      category: "fiction",
+      category: "narrativa",
       description:
         "In un condominio emiliano si incrociano scrittori più o meno famosi, vicini curiosi e personaggi di passaggio. Al centro c'è Bernardo Barigazzi, scrittore vedovo e padre di una ragazza dal nome insolito, finché una denuncia arriva a scompigliare tutto. Con la sua lingua parlata e ironica, Paolo Nori prova a raccontare l'amore: quello strano legame che ci tiene attaccati agli altri anche quando ci fanno arrabbiare.",
       pageNumber: 216,
