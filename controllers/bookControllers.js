@@ -150,14 +150,38 @@ export async function modify(req, res) {
     return sendError(res, 404, "Book not found");
   }
 
-  const title = req.body.title ?? book.title;
-  const isbn = req.body.isbn ?? book.isbn;
-  const slug = createSlug(title, isbn);
+  const {
+    title,
+    author,
+    publisher,
+    publicationYear,
+    pageNumber,
+    price,
+    description,
+    cover,
+    categoryId,
+    isbn,
+  } = req.body;
+
+  const slug = createSlug(title ?? book.title, isbn ?? book.isbn);
 
   const modifiedBook = await prisma.book.update({
     where: { id },
-    data: { ...req.body, slug },
+    data: {
+      title,
+      author,
+      publisher,
+      publicationYear,
+      pageNumber,
+      price,
+      description,
+      cover,
+      categoryId,
+      slug,
+      isbn,
+    },
   });
+
   res.json(modifiedBook);
 }
 
