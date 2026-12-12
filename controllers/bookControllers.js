@@ -163,6 +163,16 @@ export async function modify(req, res) {
     isbn,
   } = req.body;
 
+  // Se è stata modificata una categoria, controlla che esista
+  if (categoryId !== undefined) {
+    const category = await prisma.category.findUnique({
+      where: { id: categoryId },
+    });
+    if (!category) {
+      return sendError(res, 400, "Invalid category id");
+    }
+  }
+
   const slug = createSlug(title ?? book.title, isbn ?? book.isbn);
 
   const modifiedBook = await prisma.book.update({
