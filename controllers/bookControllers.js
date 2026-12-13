@@ -39,10 +39,12 @@ export async function store(req, res) {
     pageNumber,
     price,
     description,
-    cover,
     categoryId,
     isbn,
   } = req.body;
+
+  // Il file lo prepara multer in req.file: nel DB salvo solo il percorso
+  const cover = req.file ? `uploads/${req.file.filename}` : null;
 
   // validazione --> testo è stringa non vuoto
   if (
@@ -60,7 +62,7 @@ export async function store(req, res) {
 
   // Validazione --> deve esistere la categoria
   const category = await prisma.category.findUnique({
-    where: { id: categoryId },
+    where: { id: Number(categoryId) },
   });
   if (!category) {
     return sendError(res, 400, "Invalid category id");
@@ -73,12 +75,12 @@ export async function store(req, res) {
       title,
       author,
       publisher,
-      publicationYear,
-      pageNumber,
-      price,
+      publicationYear: Number(publicationYear),
+      pageNumber: pageNumber ? Number(pageNumber) : null,
+      price: Number(price),
       description,
       cover,
-      categoryId,
+      categoryId: Number(categoryId),
       slug,
       isbn,
     },
@@ -109,10 +111,12 @@ export async function modify(req, res) {
     pageNumber,
     price,
     description,
-    cover,
     categoryId,
     isbn,
   } = req.body;
+
+  // Il file lo prepara multer in req.file: nel DB salvo solo il percorso
+  const cover = req.file ? `uploads/${req.file.filename}` : undefined;
 
   // Se uno dei campi obbligatori allora non può essere vuoto
   if (
@@ -131,7 +135,7 @@ export async function modify(req, res) {
   // Se è stata modificata una categoria, controlla che esista
   if (categoryId !== undefined) {
     const category = await prisma.category.findUnique({
-      where: { id: categoryId },
+      where: { id: Number(categoryId) },
     });
     if (!category) {
       return sendError(res, 400, "Invalid category id");
@@ -146,12 +150,12 @@ export async function modify(req, res) {
       title,
       author,
       publisher,
-      publicationYear,
-      pageNumber,
-      price,
+      publicationYear: publicationYear ? Number(publicationYear) : undefined,
+      pageNumber: pageNumber ? Number(pageNumber) : undefined,
+      price: price ? Number(price) : undefined,
+      categoryId: categoryId ? Number(categoryId) : undefined,
       description,
       cover,
-      categoryId,
       slug,
       isbn,
     },
