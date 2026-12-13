@@ -114,6 +114,20 @@ export async function modify(req, res) {
     isbn,
   } = req.body;
 
+  // Se uno dei campi obbligatori allora non può essere vuoto
+  if (
+    (title !== undefined && !isStringValid(title)) ||
+    (author !== undefined && !isStringValid(author)) ||
+    (publisher !== undefined && !isStringValid(publisher)) ||
+    (isbn !== undefined && !isStringValid(isbn))
+  ) {
+    return sendError(
+      res,
+      400,
+      "Title, author, publisher and isbn cannot be empty",
+    );
+  }
+
   // Se è stata modificata una categoria, controlla che esista
   if (categoryId !== undefined) {
     const category = await prisma.category.findUnique({
