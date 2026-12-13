@@ -2,6 +2,8 @@ import prisma from "../lib/prisma.js";
 import createSlug from "../lib/createSlug.js";
 import sendError from "../lib/sendError.js";
 import isStringValid from "../lib/isStringValid.js";
+import fs from "fs/promises";
+import path from "path";
 
 //CRUD
 export async function index(req, res) {
@@ -182,6 +184,11 @@ export async function destroy(req, res) {
   await prisma.book.delete({
     where: { id },
   });
+
+  // Se cancello un libro con cover, cancello anche il file da public/uploads
+  if (book.cover) {
+    await fs.unlink(path.join(process.cwd(), "public", book.cover));
+  }
 
   res.sendStatus(204);
 }
