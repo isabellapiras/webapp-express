@@ -7,7 +7,9 @@ import path from "path";
 
 //CRUD
 export async function index(req, res) {
-  const books = await prisma.book.findMany();
+  const books = await prisma.book.findMany({
+    orderBy: { id: "desc" },
+  });
   res.json(books);
 }
 
